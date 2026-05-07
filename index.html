@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Gravidez na Adolescência</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 3rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 3px solid #1F4E78;
+            padding-bottom: 2rem;
+        }
+        
+        h1 {
+            color: #1F4E78;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .graficos-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        @media (max-width: 1200px) {
+            .graficos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .grafico-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .grafico-card:hover {
+            box-shadow: 0 5px 20px rgba(31, 78, 120, 0.15);
+        }
+        
+        .grafico-titulo {
+            color: #1F4E78;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .grafico-icone {
+            font-size: 1.5rem;
+        }
+        
+        .canvas-container {
+            position: relative;
+            height: 350px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .grafico-info {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #1F4E78;
+            font-size: 0.9rem;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .info-item {
+            margin-bottom: 0.8rem;
+        }
+        
+        .info-item strong {
+            color: #1F4E78;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+        
+
+
+        
+
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 1rem;
+            }
+            
+            .graficos-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                page-break-inside: avoid;
+            }
+            
+            .print-hint {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Análise de Gravidez na Adolescência</h1>
+            <p class="subtitle">Brasília (2010-2025)</p>
+        </header>
+        
+
+        
+        <div class="graficos-grid">
+            <!-- GRÁFICO 1: EVOLUÇÃO TEMPORAL -->
+            <div class="grafico-card">
+                <h2 class="grafico-titulo"><span class="grafico-icone"></span> Evolução Temporal (2010-2025)</h2>
+                <div class="canvas-container">
+                    <canvas id="chart1"></canvas>
+                </div>
+                <div class="grafico-info">
+                    <div class="info-item">
+                        <strong>Total Geral:</strong> 602.461 partos
+                    </div>
+                    <div class="info-item">
+                        <strong>15-19 anos:</strong> 97.368 partos (16,2%)
+                    </div>
+                    <div class="info-item">
+                        <strong>0-14 anos:</strong> 4.140 partos (0,7%)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GRÁFICO 2: DISTRIBUIÇÃO % POR FAIXA ETÁRIA -->
+            <div class="grafico-card">
+                <h2 class="grafico-titulo"><span class="grafico-icone"></span> Distribuição % por Faixa Etária</h2>
+                <div class="canvas-container">
+                    <canvas id="chart2" ></canvas>
+                </div>
+                <div class="grafico-info">
+                    <div class="info-item">
+                        <strong>0-14 anos:</strong> 4.140 (0,7%)
+                    </div>
+                    <div class="info-item">
+                        <strong>15-19 anos:</strong> 97.368 (16,2%)
+                    </div>
+                    <div class="info-item">
+                        <strong>20-64 anos:</strong> 500.945 (83,1%)
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GRÁFICO 3: TIPO DE PARTO -->
+            <div class="grafico-card">
+                <h2 class="grafico-titulo"><span class="grafico-icone"></span> Tipo de Parto - 15-19 Anos</h2>
+                <div class="canvas-container" style="height: 380px;">
+                    <canvas id="chart3" ></canvas>
+                </div>
+                <div class="grafico-info">
+                    <div class="info-item">
+                        <strong>Parto Normal:</strong> 69.975 (71,8%)
+                    </div>
+                    <div class="info-item">
+                        <strong>Parto Cesariano:</strong> 27.393 (28,2%)
+                    </div>
+                    <div class="info-item">
+                        <strong>Total:</strong> 97.368 adolescentes
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GRÁFICO 4: REGIÕES DE SAÚDE -->
+            <div class="grafico-card">
+                <h2 class="grafico-titulo"><span class="grafico-icone"></span> Volume por Região de Saúde</h2>
+                <div class="canvas-container" style="height: 400px;">
+                    <canvas id="chart4" ></canvas>
+                </div>
+                <div class="grafico-info">
+                    <div class="info-item">
+                        <strong>Sul:</strong> 24.081 (24,7%)
+                    </div>
+                    <div class="info-item">
+                        <strong>Central:</strong> 4.342 (4,5%)
+                    </div>
+                    <div class="info-item">
+                        <strong>Total:</strong> 97.368 partos
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GRÁFICO 5: PIZZA NORMAL VS CESÁREA -->
+            <div class="grafico-card">
+                <h2 class="grafico-titulo"><span class="grafico-icone"></span> Normal vs Cesariana (15-19 Anos)</h2>
+                <div class="canvas-container">
+                    <canvas id="chart5" ></canvas>
+                </div>
+                <div class="grafico-info">
+                    <div class="info-item">
+                        <strong>Parto Normal:</strong> 69.975 (71,8%)
+                    </div>
+                    <div class="info-item">
+                        <strong>Parto Cesariano:</strong> 27.393 (28,2%)
+                    </div>
+                    <div class="info-item">
+                        <strong>Total:</strong> 97.368
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GRÁFICO 6: % MENORES DE 14 -->
+            <div class="grafico-card">
+                <h2 class="grafico-titulo"><span class="grafico-icone"></span> % Partos em Menores de 14 Anos</h2>
+                <div class="canvas-container">
+                    <canvas id="chart6" ></canvas>
+                </div>
+                <div class="grafico-info">
+                    <div class="info-item">
+                        <strong>Média histórica:</strong> ~4% dos partos
+                    </div>
+                    <div class="info-item">
+                        <strong>Variação:</strong> 1,8% a 4,7%
+                    </div>
+                    <div class="info-item">
+                        <strong>Período:</strong> 2010-2025
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        
+    </div>
+    
+    <script>
+        // CORES PROFISSIONAIS
+        const cores = {
+            azul: '#1F4E78',
+            coral: '#D85A30',
+            verde: '#639922',
+            vermelho: '#E24B4A',
+            teal: '#1D9E75',
+            roxo: '#534AB7',
+            cinza: '#888780'
+        };
+        
+        // ===== GRÁFICO 1: EVOLUÇÃO TEMPORAL =====
+        new Chart(document.getElementById('chart1'), {
+            type: 'line',
+            data: {
+                labels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [
+                    {
+                        label: 'Total Geral',
+                        data: [40932, 40880, 40039, 41554, 42024, 40103, 39001, 38618, 38835, 38842, 37232, 36251, 33725, 32847, 31372, 30206],
+                        borderColor: cores.azul,
+                        backgroundColor: 'rgba(31, 78, 120, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointBackgroundColor: cores.azul,
+                        pointBorderWidth: 2,
+                        pointBorderColor: '#fff'
+                    },
+                    {
+                        label: '15-19 anos',
+                        data: [7520, 7761, 7813, 8084, 8080, 7384, 7012, 6480, 6226, 5843, 5310, 4928, 4113, 3747, 3596, 3471],
+                        borderColor: cores.coral,
+                        backgroundColor: 'rgba(216, 90, 48, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointBackgroundColor: cores.coral,
+                        pointBorderWidth: 2,
+                        pointBorderColor: '#fff'
+                    },
+                    {
+                        label: '0-14 anos',
+                        data: [371, 350, 352, 380, 373, 332, 292, 250, 251, 262, 195, 191, 134, 149, 140, 118],
+                        borderColor: cores.verde,
+                        backgroundColor: 'rgba(99, 153, 34, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointBackgroundColor: cores.verde,
+                        pointBorderWidth: 2,
+                        pointBorderColor: '#fff'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            usePointStyle: true,
+                            padding: 20,
+                            font: { size: 12, weight: '500' },
+                            color: '#333'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        padding: 12,
+                        titleFont: { size: 12, weight: 'bold' },
+                        bodyFont: { size: 11 },
+                        callbacks: {
+                            label: (context) => {
+                                return context.dataset.label + ': ' + context.parsed.y.toLocaleString('pt-BR');
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: (value) => value.toLocaleString('pt-BR')
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        
+        // ===== GRÁFICO 2: DISTRIBUIÇÃO % =====
+        new Chart(document.getElementById('chart2'), {
+            type: 'bar',
+            data: {
+                labels: ['0-14 anos\n(4.140)', '15-19 anos\n(97.368)', '20-64 anos\n(500.945)'],
+                datasets: [{
+                    label: 'Percentual (%)',
+                    data: [0.7, 16.2, 83.1],
+                    backgroundColor: [cores.verde, cores.coral, cores.azul],
+                    borderColor: ['#3B6D11', '#993C1D', '#0C447C'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                return context.parsed.x.toFixed(1) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        max: 100,
+                        ticks: {
+                            callback: (value) => value + '%'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // ===== GRÁFICO 3: TIPO DE PARTO (AGRUPADO) =====
+        new Chart(document.getElementById('chart3'), {
+            type: 'bar',
+            data: {
+                labels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [
+                    {
+                        label: 'Parto Normal (69.975 total / 71,8%)',
+                        data: [5152, 5327, 5487, 5614, 5792, 5417, 5046, 4591, 4396, 4190, 3715, 3342, 2732, 2364, 2209, 2174],
+                        backgroundColor: cores.teal,
+                        borderColor: '#085041',
+                        borderWidth: 0.5
+                    },
+                    {
+                        label: 'Parto Cesariano (27.393 total / 28,2%)',
+                        data: [2189, 2301, 2313, 2470, 2167, 1794, 1825, 1586, 1573, 1538, 1492, 1451, 1256, 1239, 1163, 1127],
+                        backgroundColor: cores.vermelho,
+                        borderColor: '#791F1F',
+                        borderWidth: 0.5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: { size: 11, weight: '500' },
+                            padding: 15,
+                            color: '#333'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                return context.dataset.label + ': ' + context.parsed.y.toLocaleString('pt-BR');
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        stacked: false,
+                        ticks: {
+                            callback: (v) => v.toLocaleString('pt-BR')
+                        }
+                    }
+                }
+            }
+        });
+        
+        // ===== GRÁFICO 4: REGIÕES (BARRAS HORIZONTAIS) =====
+        new Chart(document.getElementById('chart4'), {
+            type: 'bar',
+            data: {
+                labels: ['Sul\n(24.081)', 'Sudoeste\n(18.103)', 'Oeste\n(17.647)', 'Norte\n(13.774)', 'Unidade Ref.\n(10.926)', 'Leste\n(8.495)', 'Central\n(4.342)'],
+                datasets: [{
+                    label: 'Total de Partos',
+                    data: [24081, 18103, 17647, 13774, 10926, 8495, 4342],
+                    backgroundColor: [cores.azul, cores.coral, cores.roxo, cores.teal, cores.verde, cores.cinza, '#D4A574'],
+                    borderColor: '#2C2C2A',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                const valor = context.parsed.x;
+                                const pct = ((valor / 97368) * 100).toFixed(1);
+                                return valor.toLocaleString('pt-BR') + ' (' + pct + '%)';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            callback: (v) => v.toLocaleString('pt-BR')
+                        },
+                        max: 26000
+                    }
+                }
+            }
+        });
+        
+        // ===== GRÁFICO 5: PIZZA =====
+        new Chart(document.getElementById('chart5'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Parto Normal\n69.975 (71,8%)', 'Parto Cesariano\n27.393 (28,2%)'],
+                datasets: [{
+                    data: [71.8, 28.2],
+                    backgroundColor: [cores.teal, cores.vermelho],
+                    borderColor: ['#fff', '#fff'],
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 12, weight: '500' },
+                            padding: 20,
+                            color: '#333'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                return context.parsed + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // ===== GRÁFICO 6: % MENORES DE 14 =====
+        new Chart(document.getElementById('chart6'), {
+            type: 'bar',
+            data: {
+                labels: ['2010', '2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+                datasets: [{
+                    label: '% de Partos em Menores de 14',
+                    data: [4.7, 4.3, 4.4, 4.6, 4.5, 4.1, 3.8, 3.5, 3.6, 3.8, 2.6, 2.6, 1.8, 2.1, 2.2, 1.9],
+                    backgroundColor: cores.coral,
+                    borderColor: '#993C1D',
+                    borderWidth: 0.5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => {
+                                return context.parsed.y.toFixed(1) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        max: 6,
+                        ticks: {
+                            callback: (v) => v.toFixed(1) + '%'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
